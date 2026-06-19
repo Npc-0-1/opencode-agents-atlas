@@ -19,7 +19,6 @@ An opencode agents/skills/rules suite that stays light by default, escalates onl
 
 - [English](#english)
   - [Highlights](#highlights)
-  - [Comparison with `opencode-agents-flow`](#comparison-with-opencode-agents-flow)
   - [Comparison with mainstream multi-agent frameworks](#comparison-with-mainstream-multi-agent-frameworks)
   - [At a glance](#at-a-glance)
   - [Repository layout](#repository-layout)
@@ -34,7 +33,6 @@ An opencode agents/skills/rules suite that stays light by default, escalates onl
   - [Usage](#usage)
 - [中文](#中文)
   - [亮点](#亮点)
-  - [与 `opencode-agents-flow` 的差异](#与-opencode-agents-flow-的差异)
   - [与主流多 agent 框架的差异](#与主流多-agent-框架的差异)
   - [一眼看懂](#一眼看懂)
   - [仓库结构](#仓库结构)
@@ -47,21 +45,6 @@ An opencode agents/skills/rules suite that stays light by default, escalates onl
   - [安全边界](#安全边界)
   - [质量门禁](#质量门禁)
   - [使用方法](#使用方法)
-
-### Comparison with `opencode-agents-flow`
-
-flow is the sibling repository with the same shape but different trade-offs in state and defense.
-
-| Dimension | flow | atlas |
-| --- | --- | --- |
-| State model | Three-layer (decision + progress + persistent `.kiro-state/`) | Two-layer (decision + progress); intentionally non-persistent |
-| Cross-session recovery | Snapshot + append-only log | Not supported; recover by reading current disk files |
-| Rule organization | Single AGENTS.md | AGENTS.md trunk + `@rules/*.md` on-demand |
-| Failure loop | "Max 3 loops" by `failure_type` | Qualitative: reroute when `progress_made` stays empty |
-| Engine permissions | Standard ask/deny/allow | Adds deny for the full shell-launcher and code-injection family |
-| Anti-distortion | Implicit | Explicit `received_boundary` field |
-
-flow suits long-cycle, recoverable project work; atlas suits session-scoped closure with discipline-plus-engine defense.
 
 ### Comparison with mainstream multi-agent frameworks
 
@@ -235,21 +218,6 @@ After modifying `opencode.jsonc` / `AGENTS.md` / `agents/` / `rules/` / `SKILL.m
 - `received_boundary` 反注入失真：subagent 必须回显本轮收到的边界，主控收证第一步核对，不一致就重注入。
 - 失败回环按质性判断：同类错误重复且无实质突破才换路，不靠固定轮数。
 - 简单事简单做：能用 L0 直答的不调子 agent，不为流程而流程。
-
-### 与 `opencode-agents-flow` 的差异
-
-flow 是同源姐妹仓库，整体形状一致，但 atlas 在状态模型和防御层级上做了不同取舍。
-
-| 维度 | flow | atlas |
-| --- | --- | --- |
-| 状态模型 | 三层（决策 + 进度 + 持久 `.kiro-state/`） | 两层（决策 + 进度），故意去持久化 |
-| 跨会话恢复 | 快照 + 处理日志 | 不支持，新会话靠按需读磁盘恢复 |
-| 规则组织 | AGENTS.md 单文件 | AGENTS.md 主干 + `@rules/*.md` 按需加载 |
-| 失败回环 | "最多 3 轮"按 `failure_type` 计数 | 质性判断：`progress_made` 持续为空才换路 |
-| 引擎权限 | 标准 ask/deny/allow | 额外 deny 全套 shell launcher 和代码注入入口 |
-| 反注入失真 | 不显式 | `received_boundary` 字段校验 |
-
-差异是取舍：flow 适合长周期、可恢复的项目；atlas 适合"会话内闭环、不假装持久化、防御以纪律 + 引擎兜底为主"的工作风格。
 
 ### 与主流多 agent 框架的差异
 
