@@ -1,0 +1,71 @@
+{
+  "name": "multi-search-engine",
+  "engines": [
+    {
+      "name": "Bing CN",
+      "url": "https://cn.bing.com/search?q={keyword}&ensearch=0",
+      "region": "cn",
+      "note": "中文首选，结果干净"
+    },
+    {
+      "name": "Bing INT",
+      "url": "https://cn.bing.com/search?q={keyword}&ensearch=1",
+      "region": "cn-en",
+      "note": "中国大陆访问国际英文结果的兜底，cn.bing.com 加 ensearch=1"
+    },
+    {
+      "name": "Baidu",
+      "url": "https://www.baidu.com/s?wd={keyword}",
+      "region": "cn",
+      "note": "中文综合，含热搜/广告噪声需过滤"
+    },
+    {
+      "name": "360",
+      "url": "https://www.so.com/s?q={keyword}",
+      "region": "cn",
+      "note": "中文综合，模板/热榜噪声较重"
+    },
+    {
+      "name": "Sogou",
+      "url": "https://sogou.com/web?query={keyword}",
+      "region": "cn",
+      "note": "含 AI 总结 + 结果列表"
+    },
+    {
+      "name": "WeChat",
+      "url": "https://wx.sogou.com/weixin?type=2&query={keyword}",
+      "region": "cn",
+      "note": "微信公众号文章专项"
+    },
+    {
+      "name": "Shenma",
+      "url": "https://m.sm.cn/s?q={keyword}",
+      "region": "cn",
+      "note": "UC/夸克系移动端结果"
+    },
+    {
+      "name": "Mojeek",
+      "url": "https://www.mojeek.com/search?q={keyword}",
+      "region": "global",
+      "note": "独立索引，英文检索兜底，结果格式干净"
+    },
+    {
+      "name": "Marginalia",
+      "url": "https://search.marginalia.nu/search?query={keyword}",
+      "region": "global",
+      "note": "独立爬虫，发现小众/学术/独立技术博客"
+    },
+    {
+      "name": "Yandex",
+      "url": "https://yandex.com/search/?text={keyword}",
+      "region": "global",
+      "note": "国际兜底二选；输出夹杂大量 JS 数据，提取需过滤"
+    },
+    {
+      "name": "Bilibili",
+      "url": "https://search.bilibili.com/all?keyword={keyword}",
+      "region": "cn",
+      "note": "中文技术视频/教程专项"
+    }
+  ]
+}

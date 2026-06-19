@@ -1,0 +1,94 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "snapshot": false,
+  "default_agent": "auto-flash",
+  // 当前个人配置允许 provider.*.options.apiKey 明文保存；除非用户明确要求，不主动迁移、不作为风险项、不输出具体 key。
+  "instructions": [
+    "AGENTS.md"
+  ],
+  "skills": {
+    "paths": [
+      "~/.config/opencode/skills"
+    ]
+  },
+  "agent": {
+    "plan": {
+      "disable": true
+    }
+  },
+  "permission": {
+    "bash": {
+      "*": "ask",
+      "cmd": "deny", "cmd *": "deny", "cmd.exe": "deny", "cmd.exe *": "deny",
+      "powershell": "deny", "powershell *": "deny", "powershell.exe": "deny", "powershell.exe *": "deny",
+      "pwsh": "deny", "pwsh *": "deny", "pwsh.exe": "deny", "pwsh.exe *": "deny",
+      "bash": "deny", "bash *": "deny", "bash.exe": "deny", "bash.exe *": "deny",
+      "sh": "deny", "sh *": "deny", "sh.exe": "deny", "sh.exe *": "deny",
+      "python -c *": "deny", "python.exe -c *": "deny",
+      "node -e *": "deny", "node.exe -e *": "deny",
+      "Invoke-Expression *": "deny", "iex *": "deny", "Start-Process *": "deny", "saps *": "deny",
+      "git *": "deny", "git.exe *": "deny",
+      "rm *": "ask", "del *": "ask", "erase *": "ask", "rmdir *": "ask", "rd *": "ask",
+      "Remove-Item *": "ask", "ri *": "ask", "Rename-Item *": "ask", "ren *": "ask",
+      "net user*": "ask", "net localgroup*": "ask",
+      "Add-LocalGroupMember*": "ask", "icacls*": "ask", "takeown*": "ask",
+      "schtasks*": "ask", "sc.exe*": "ask",
+      "New-Service*": "ask", "Set-Service*": "ask", "Register-ScheduledTask*": "ask",
+      "reg add*": "ask", "reg delete*": "ask",
+      "Stop-Process*": "ask", "taskkill*": "ask", "kill*": "ask",
+      "setx*": "ask",
+      "chmod *": "ask", "chown *": "ask", "chgrp *": "ask",
+      "mount *": "ask", "umount *": "ask",
+      "kill *": "ask", "killall *": "ask", "pkill *": "ask",
+      "crontab *": "ask",
+      "systemctl *": "ask", "service *": "ask",
+      "iptables *": "ask",
+      "shutdown *": "deny", "Format-Volume *": "deny",
+      "Stop-Computer *": "deny", "Restart-Computer *": "deny",
+      "diskpart": "deny", "diskpart *": "deny",
+      "Clear-Disk*": "deny", "Initialize-Disk*": "deny", "Set-Disk*": "deny",
+      "Clear-Content*": "deny",
+      "vssadmin delete*": "deny", "vssadmin*": "deny",
+      "format": "deny", "format *": "deny",
+      "cipher /w*": "deny",
+      "bcdedit*": "deny",
+      "dd *": "deny",
+      "mkfs*": "deny", "mkfs.* *": "deny",
+      "rm -rf /*": "deny", "rm -fr /*": "deny",
+      "shred *": "deny",
+      "chattr *": "deny",
+      ":(){*": "deny",
+      "Get-ChildItem*": "allow", "gci*": "allow", "ls*": "allow", "dir*": "allow",
+      "Test-Path*": "allow",
+      "Get-Content*": "allow", "gc *": "allow", "cat *": "allow", "type *": "allow",
+      "Get-Location": "allow", "pwd": "allow", "Get-Date": "allow",
+      "Select-String*": "allow", "Measure-Object*": "allow",
+      "*--fix": "deny", "*--fix *": "deny", "*--fix=*": "deny", "*--write*": "deny",
+      "*--snapshot-update*": "deny", "*--update-snapshots*": "deny",
+      "*--updateSnapshot*": "deny", "ruff format*": "deny", "*lint:fix*": "deny",
+      "pytest* -u*": "deny",
+      "python -m pytest* -u*": "deny",
+      "uv run pytest* -u*": "deny",
+      "uv run python -m pytest* -u*": "deny",
+      "npm test* -u*": "deny",
+      "npm test* -- -u*": "deny",
+      "npm run test* -u*": "deny",
+      "npm run test* -- -u*": "deny",
+      "pnpm test* -u*": "deny",
+      "pnpm test* -- -u*": "deny",
+      "pnpm run test* -u*": "deny",
+      "pnpm run test* -- -u*": "deny",
+      "yarn test* -u*": "deny",
+      "yarn test* -- -u*": "deny",
+      "yarn run test* -u*": "deny",
+      "yarn run test* -- -u*": "deny"
+    },
+    "external_directory": {
+      "~/AppData/Local/Temp/opencode/**": "allow"
+    }
+  },
+  "mcp": {
+  },
+    "provider": {
+  }
+}

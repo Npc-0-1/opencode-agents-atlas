@@ -1,0 +1,7 @@
+{
+  "name": "multi-search-engine",
+  "version": "3.0.0",
+  "description": "Multi search engine with 11 engines verified usable in China-mainland network: 7 CN engines + 1 CN video search + 3 independent global fallbacks. No API keys, no cookies.",
+  "engines": 11,
+  "requires_api_key": false
+}
