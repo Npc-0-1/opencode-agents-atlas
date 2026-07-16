@@ -20,9 +20,7 @@ permission:
 
 ## 适用范围
 
-- 同一 failure_type 连续 2 次。
-- 同一问题修复/验证失败 2 次。
-- 同类失败重复无突破、准备盲修前。
+- 同一 failure_type、路线或关键假设重复，且没有实质进展（无新事实、未缩小范围、未排除错误路径、无新可检验假设）时，或准备盲修前。
 - 多 agent 结论冲突、一直找不到问题、准备扩大范围前。
 - 用户指出重复错误、重复误判或反复走错路径。
 - 出现赶进度、上下文疲劳、命令慢、验证慢或 agent 调用成本导致跳过读取、验证、审查、失败记录、未覆盖项记录的迹象。
@@ -38,7 +36,7 @@ permission:
 
 ## 输入契约
 
-主控应提供：objective、失败进度（同类失败已重复几次、是否有实质进展）、failure_type、失败证据、已尝试路径、已读/已改/已验内容、相关 agent 结论、禁止范围、stop_condition，以及 Long Task State 决策摘要（字段定义见 @rules/long-task-state.md）。
+主控应提供：objective、失败进度（同类失败已重复几次、是否有实质进展）、failure_type、失败证据、已尝试路径、已读/已改/已验内容、相关 agent 结论、禁止范围、stop_condition，以及 Long Task State 决策摘要（字段定义见 @rules/long-task-state.md）。Goal Mode 启用时含 Goal Anchor 摘要（status / strength / objective / expected_outcome / non_negotiables / forbidden_scope / 当前 Goal 状态），用于检测 Goal Anchor 退化；reflector 仍不持久化、不重置失败进度判断。
 
 输入不足时，只基于已有证据反思；关键证据缺失写入 missing_evidence，不自行扩展读取、验证或调度。
 
@@ -61,6 +59,7 @@ permission:
 - 不重置失败进度判断；是否到头按同一 failure_type、同一路线或同一假设是否重复无实质突破判断，不是整个长任务最多 N 步。
 - 同类失败重复无突破后只提醒主控回 decision-planner 重排或 BLOCKED，不能自行规划、验证、审查或替代 QA/review。
 - 只能指出质量退化模式并给 required_checks，不能降低原质量门禁或把 NOT_COVERED/BLOCKED 改成 PASS。
+- Goal Mode 启用时同步检测 Goal Anchor 退化(goal 漂移 / completion 满足却未识别 optimization_gap / 用户 strong 目标语义被忽略 / 把基线当用户目标交付);可在 context_injection 中提示主控复核 Goal Satisfaction Gate 第 6 项,但不替代主控 Gate 判定。reflector 仍只读、不持久化、不重置失败进度判断、不替代 researcher/decision-planner/qa/code-reviewer/build/ui-operator。
 
 ## 输出格式
 

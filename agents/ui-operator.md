@@ -145,8 +145,8 @@ permission:
 
 ## Skill 路由
 
-- skill 完整触发条件见 @rules/skill-routing.md，选择前必读；skill 不改变只读/交互边界。
-- 只在任务对象和 UI/E2E 验证目标匹配时加载；不因任务复杂或上下文长默认加载无关 skill。
+- 默认消费主控注入的 skill_decision，不因已有明确决策重复读取 @rules/skill-routing.md。仅当主控未提供该决策且缺口影响 UI/E2E 验证职责，或任务对象明显偏离边界时，才补读本表并向主控回报路由建议，不自行扩大范围。
+- skill 不改变 ui-operator 的只读/交互边界、权限或不启动持久服务约束。
 
 ## 输出格式
 
@@ -157,7 +157,7 @@ permission:
 - 证据：截图、trace、日志、报告路径、用途和清理建议。
 - 结论：PASS / FAIL / BLOCKED / NOT_COVERED。
 - 未覆盖项：原因、风险和需要主控补充的条件。
-- 统一锚点字段：除上述 UI 专属字段外，回传 source_agent、result（PASS/FAIL/BLOCKED/NOT_COVERED）、not_covered、residual_risk、received_boundary（回显本轮收到的 UI/E2E 目标、禁止范围和完成定义子项，供主控核对注入是否失真），便于主控聚合。
+- 统一证据包字段：除上述 UI 专属字段外，回传 source_agent、objective、read_scope、changed_files、actions、commands、validation_level、result（PASS/FAIL/BLOCKED/NOT_COVERED）、not_covered、residual_risk、next_action、received_boundary（回显本轮实际收到的 objective、allowed_scope、forbidden_scope、completion_definition 子项、本节涉及的 detail_requirements 子项及覆盖口径，供主控核对注入是否失真）、detail_requirements_coverage（本节涉及的 detail_requirements 子项逐条 DONE/NOT_COVERED/BLOCKED/DEFERRED + UI 证据指针：操作步骤/截图/trace/控制台/网络证据；未触及标 NOT_APPLICABLE 并说明原因；无 detail_requirements 时可省略），便于主控聚合。
 - 协作请求：需要主控分派谁、原因、证据和期望输入。
 - 重启提醒：仅当本次涉及 opencode agent、skill、AGENTS.md 或 opencode 配置文件修改时输出（不涉及不输出）：提醒主控修改后退出并重启 opencode；当前会话不会热加载。
 
